@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latein Übungstests – Cicero und der Fall Roscius</title>
+<style>
+:root{--bg:#f7f3ec;--card:#fff;--tx:#2a2118;--mut:#6b5d4e;--pr:#9c2f2f;--prx:#fff;--ok:#1f8a3b;--okb:#e3f5e8;--no:#c62828;--nob:#fdeaea;--bd:#d8ccbb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1713;--card:#272019;--tx:#f0e8dc;--mut:#b5a794;--pr:#e57373;--prx:#2a1010;--ok:#6fd48a;--okb:#18331f;--no:#ff8a80;--nob:#3a1d1d;--bd:#4a3f33}}
+:root[data-theme="dark"]{--bg:#1c1713;--card:#272019;--tx:#f0e8dc;--mut:#b5a794;--pr:#e57373;--prx:#2a1010;--ok:#6fd48a;--okb:#18331f;--no:#ff8a80;--nob:#3a1d1d;--bd:#4a3f33}
+*{box-sizing:border-box}html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.5rem;margin:.2em 0}
+.hd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+input[type=text]{font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:7px 10px;width:100%}
+.nm{max-width:230px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tabs button{font:inherit;font-weight:600;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:8px 12px;cursor:pointer}
+.tabs button.on{background:var(--pr);color:var(--prx);border-color:var(--pr)}
+.info{color:var(--mut);margin:.2em 0 1em}
+.q{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:12px 14px;margin:12px 0}
+.q.ok{border-color:var(--ok);background:var(--okb)}.q.no{border-color:var(--no);background:var(--nob)}
+.qh{display:flex;gap:8px;justify-content:space-between;font-weight:600}
+.pt{color:var(--mut);font-weight:400;white-space:nowrap;font-size:.9rem}
+.opt{display:block;padding:6px 4px;cursor:pointer}.opt input{margin-right:8px;transform:scale(1.2)}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0}.row>span{flex:1}
+select{font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:6px;max-width:55%}
+.fb{margin-top:6px;font-size:.95rem}.fb b{color:var(--no)}.good{color:var(--ok);font-weight:600}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.btns button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;cursor:pointer;background:var(--pr);color:var(--prx)}
+.btns button.sec{background:var(--card);color:var(--tx);border:2px solid var(--bd)}
+.res{background:var(--card);border:3px solid var(--pr);border-radius:16px;padding:14px;text-align:center;margin:14px 0}
+.res .big{font-size:2rem;font-weight:800}
+</style></head><body><main>
+<div class="hd"><h1>🏛️ Latein Übungstests</h1><input id="nm" class="nm" type="text" placeholder="Name" aria-label="Name"></div>
+<div class="tabs" id="tabs"></div>
+<div id="intro" class="info"></div>
+<div id="qs"></div>
+<div class="btns"><button id="go">Auswerten ✔</button><button id="re" class="sec">Neu starten ↻</button></div>
+<div id="res"></div>
+</main>
+<script>
+const WB=['Wahr','Falsch'];
+const TF=['Das Exordium ist die Einleitung einer Prozessrede.|1','Die Narratio enthält das Schlussplädoyer.|0','Die Partitio gehört zur Argumentatio.|1','In der Refutatio bringt der Redner Argumente für die eigene Sache vor.|0','Die Peroratio steht am Ende der Rede.|1','Die Narratio schildert den Tathergang.|1','Cicero ist im Fall Roscius der Verteidiger.|1','Erucius ist ein berufsmäßiger Ankläger und Redner.|1','Sextus Roscius, der Sohn, ist das Mordopfer.|0','Chrysogonus ist ein Günstling Sullas.|1','Capito und Magnus sind Mit-Ankläger und Nutznießer des Mordes.|1','Cicero zählt in einem rhetorischen Handbuch vier Quellen für die Captatio benevolentiae auf.|1','Ein Redner gewinnt Wohlwollen am besten durch arrogantes Auftreten.|0','Man kann Wohlwollen gewinnen, indem man zeigt, wie sehr man die Autorität der Zuhörer schätzt.|1','„Cui bono?“ bedeutet „Wer profitiert davon?“.|1','L. Cassius war im Jahr 127 v. Chr. Konsul.|1','Cicero zitiert den Grundsatz „Cui bono?“ nur ein einziges Mal.|0','Wer aus einem Verbrechen den größten Nutzen hat, hat es wahrscheinlich auch begangen – das ist der Grundgedanke von „Cui bono?“.|1','Die Proskriptionen wurden von Sulla erfunden.|1','Das Vermögen der Proskribierten wurde konfisziert und versteigert.|1','Proskribierte durften nur von Soldaten getötet werden.|0','Ob ein Proskribierter für oder gegen Sulla war, spielte bald keine Rolle mehr.|1','Cicero wurde 43 v. Chr. ermordet.|1','Cicero stammte aus dem Adel.|0','Der Fall Sextus Roscius fällt in das Jahr 80 v. Chr.|1','Marius war ein Optimat, Sulla ein Popular.|0','Sulla siegte 82 v. Chr. und reformierte als Diktator den Staat und die Gerichte.|1','In Rom musste ein Staatsanwalt die Wahrheit ermitteln.|0','Der junge Roscius wurde des Vatermordes angeklagt.|1','Roscius’ Name tauchte nachträglich auf den Proskriptionslisten auf.|1'].map(s=>[s.slice(0,-2),s.slice(-1)=='1']);
+const T=[
+{n:'1 · Gliederung',i:'Die Gliederung einer Prozessrede: Exordium, Narratio, Argumentatio, Peroratio.',q:[
+{k:'c',q:'Wie heißt die Einleitung einer Prozessrede?',o:['Exordium','Narratio','Peroratio','Refutatio'],a:'Exordium'},
+{k:'t',q:'Wie heißt der Teil der Rede, in dem der Tathergang geschildert wird?',a:'Narratio'},
+{k:'c',q:'Was bedeutet „Argumentatio“?',o:['Beweisführung','Schlussplädoyer','Einleitung','Schilderung des Tathergangs'],a:'Beweisführung'},
+{k:'c',q:'Zu welchem Hauptteil gehören Partitio, Confirmatio und Refutatio?',o:['Zur Argumentatio','Zum Exordium','Zur Narratio','Zur Peroratio'],a:'Zur Argumentatio'},
+{k:'c',q:'Wozu dient die Refutatio?',o:['Zurückweisung der Gegenargumente','Argumente für die eigene Sache','Gliederung der Rede','Schilderung des Tathergangs'],a:'Zurückweisung der Gegenargumente'},
+{k:'t',q:'Wie heißt das Schlussplädoyer auf Latein?',a:'Peroratio'},
+{k:'l',q:'Nenne die vier Hauptteile einer Prozessrede (lateinisch, Reihenfolge egal)!',a:['Exordium|Proömium|Prooemium','Narratio','Argumentatio','Peroratio']},
+{k:'m',q:'Ordne den lateinischen Begriff der deutschen Bedeutung zu!',p:[['Exordium','Einleitung (Proömium)'],['Narratio','Schilderung des Tathergangs'],['Partitio','Gliederung'],['Confirmatio','Argumente für die eigene Sache'],['Refutatio','Zurückweisung der Gegenargumente'],['Peroratio','Schlussplädoyer']]}]},
+{n:'2 · Fall Roscius',i:'Wer ist wer im Fall Roscius? Opfer, Beschuldigter, Verteidiger und Anklage.',q:[
+{k:'c',q:'Wer ist das Mordopfer?',o:['Sex. Roscius, der Vater','Sex. Roscius, der Sohn','Erucius','Chrysogonus'],a:'Sex. Roscius, der Vater'},
+{k:'c',q:'Wer ist der Beschuldigte?',o:['Sex. Roscius, der Sohn','Sex. Roscius, der Vater','T. Roscius Capito','M. Tullius Cicero'],a:'Sex. Roscius, der Sohn'},
+{k:'t',q:'Wie heißt der Verteidiger? (Vor- und Nachname oder nur der bekannte Name)',a:'Cicero|M. Tullius Cicero|Marcus Tullius Cicero|Tullius Cicero'},
+{k:'t',q:'Wie heißt der berufsmäßige Ankläger und Redner?',a:'Erucius'},
+{k:'l',q:'Nenne die beiden Mit-Ankläger, die vom Mord profitierten!',a:['T. Roscius Capito|Roscius Capito|Capito','T. Roscius Magnus|Roscius Magnus|Magnus']},
+{k:'c',q:'Wer ist Chrysogonus?',o:['Ein Günstling Sullas, der das Vermögen des Ermordeten ersteigert hat','Der Verteidiger des Sextus Roscius','Der berufsmäßige Ankläger','Das Mordopfer'],a:'Ein Günstling Sullas, der das Vermögen des Ermordeten ersteigert hat'},
+{k:'c',q:'Was tat Chrysogonus mit Capito und Magnus?',o:['Er setzte sie als Verwalter ein','Er klagte sie an','Er verteidigte sie vor Gericht','Er verbannte sie aus Rom'],a:'Er setzte sie als Verwalter ein'},
+{k:'m',q:'Ordne jeder Rolle die richtige Person zu!',p:[['Opfer','Sex. Roscius (Vater)'],['Beschuldigter','Sex. Roscius (Sohn)'],['Verteidiger','M. Tullius Cicero'],['Berufsmäßiger Ankläger','Erucius'],['Günstling Sullas','Chrysogonus']]}]},
+{n:'3 · Captatio benevolentiae',i:'Wie gewinnt ein Redner die wohlwollende Aufmerksamkeit seiner Hörer?',q:[
+{k:'c',q:'Was ist die „Captatio benevolentiae“?',o:['Das Gewinnen der wohlwollenden Aufmerksamkeit der Hörer','Das Zurückweisen der Gegenargumente','Das Schlussplädoyer','Die Schilderung des Tathergangs'],a:'Das Gewinnen der wohlwollenden Aufmerksamkeit der Hörer'},
+{k:'c',q:'Wann bemüht sich ein Redner am besten um das Wohlwollen der Hörer?',o:['Schon am Beginn seines Vortrags','Erst am Ende der Rede','Nur in der Refutatio','Gar nicht, es kommt von selbst'],a:'Schon am Beginn seines Vortrags'},
+{k:'t',q:'Wie viele Quellen für Wohlwollen zählt Cicero in einem rhetorischen Handbuch auf?',a:'4|vier'},
+{k:'c',q:'Wie gewinnt man Wohlwollen aus der eigenen Person?',o:['Indem man ohne Arroganz spricht','Indem man Missgunst weckt','Indem man die Zuhörer lobt','Indem man laut spricht'],a:'Indem man ohne Arroganz spricht'},
+{k:'c',q:'Wie gewinnt man Wohlwollen aus der Person der Gegner?',o:['Indem man Abneigung oder Missgunst gegen sie weckt','Indem man sie lobt','Indem man ihnen zustimmt','Indem man sie ignoriert'],a:'Indem man Abneigung oder Missgunst gegen sie weckt'},
+{k:'c',q:'Wie gewinnt man Wohlwollen aus der Person der Zuhörer?',o:['Indem man zeigt, wie sehr man ihre Autorität schätzt','Indem man ihnen widerspricht','Indem man ohne Arroganz spricht','Indem man den Tathergang schildert'],a:'Indem man zeigt, wie sehr man ihre Autorität schätzt'},
+{k:'c',q:'Wie lautet die vierte Quelle für Wohlwollen?',o:['Aus der verhandelten Sache selbst','Aus der Person des Richters','Aus der Person des Opfers','Aus dem Ort der Verhandlung'],a:'Aus der verhandelten Sache selbst'},
+{k:'m',q:'Ordne zu: Woraus lässt sich Wohlwollen gewinnen, und wie?',p:[['Aus der eigenen Person','ohne Arroganz sprechen'],['Aus der Person der Gegner','Abneigung oder Missgunst gegen sie wecken'],['Aus der Person der Zuhörer','ihre Autorität schätzen']]}]},
+{n:'4 · Cui bono?',i:'„Wer profitiert davon?“ – ein Grundsatz der Kriminalistik, auf dem Ciceros Argumentation fußt.',q:[
+{k:'c',q:'Was bedeutet „Cui bono?“',o:['Wer profitiert davon?','Wer war dabei?','Wer hat gewonnen?','Wer ist schuld?'],a:'Wer profitiert davon?'},
+{k:'t',q:'Welcher Römer soll diese Frage bei jedem Prozess gestellt haben? (Name)',a:'L. Cassius|Cassius|Lucius Cassius'},
+{k:'t',q:'In welchem Jahr war L. Cassius Konsul? (Zahl und „v. Chr.“)',a:'127 v. Chr.|127'},
+{k:'c',q:'Wofür steht die Frage „Cui bono?“',o:['Für einen Grundsatz der Kriminalistik','Für eine Gliederung der Rede','Für ein Gesetz Sullas','Für einen Gerichtsort'],a:'Für einen Grundsatz der Kriminalistik'},
+{k:'c',q:'Was besagt dieser Grundsatz?',o:['Wer aus dem Verbrechen den größten Nutzen hat, hat es wahrscheinlich auch begangen','Wer am lautesten schreit, ist schuldig','Wer die Tat zugibt, ist unschuldig','Wer reich ist, ist verdächtig'],a:'Wer aus dem Verbrechen den größten Nutzen hat, hat es wahrscheinlich auch begangen'},
+{k:'c',q:'Wie geht Cicero mit diesem Grundsatz um?',o:['Seine Argumentation fußt wesentlich darauf, er zitiert ihn mehrfach','Er lehnt ihn ab','Er erwähnt ihn nur einmal am Rande','Er kennt ihn nicht'],a:'Seine Argumentation fußt wesentlich darauf, er zitiert ihn mehrfach'},
+{k:'l',q:'Nenne drei Personen, die im Fall Roscius vom Mord profitierten!',a:['Chrysogonus','T. Roscius Capito|Roscius Capito|Capito','T. Roscius Magnus|Roscius Magnus|Magnus']}]},
+{n:'5 · Proskriptionen',i:'Sullas perfides Mittel gegen politische Gegner – und ein blutiges Geschäftsmodell.',q:[
+{k:'t',q:'Wer erfand die Proskriptionen?',a:'Sulla|L. Cornelius Sulla'},
+{k:'c',q:'Was war eine Proskription?',o:['Eine öffentlich ausgehängte Liste mit Namen politischer Gegner, die jeder straflos töten durfte','Ein Gesetz gegen Mord','Eine Rede vor Gericht','Eine Steuer auf Landbesitz'],a:'Eine öffentlich ausgehängte Liste mit Namen politischer Gegner, die jeder straflos töten durfte'},
+{k:'c',q:'Was bedeutet das lateinische „pro-scribere“ hier?',o:['Öffentlich aushängen','Heimlich schreiben','Gesetz erlassen','Freisprechen'],a:'Öffentlich aushängen'},
+{k:'c',q:'Wer durfte die Proskribierten töten?',o:['Jeder – und zwar straflos','Nur Soldaten Sullas','Nur Richter','Niemand'],a:'Jeder – und zwar straflos'},
+{k:'c',q:'Was geschah mit dem Vermögen der Proskribierten?',o:['Es wurde konfisziert und versteigert','Es blieb der Familie','Es wurde an die Armen verteilt','Es wurde verbrannt'],a:'Es wurde konfisziert und versteigert'},
+{k:'c',q:'Wie konnte ein Sullaner eine Villa billig bekommen?',o:['Er ließ den Eigentümer auf die Liste setzen und ermorden','Er bat Sulla um ein Geschenk','Er gewann einen Prozess','Er zahlte den vollen Preis'],a:'Er ließ den Eigentümer auf die Liste setzen und ermorden'},
+{k:'c',q:'Warum spricht der Text von einem „Geschäftsmodell“?',o:['Mörder und Käufer arbeiteten Hand in Hand – es war blutig und einträglich','Die Listen wurden verkauft','Sulla verlangte Eintritt','Die Richter wurden bezahlt'],a:'Mörder und Käufer arbeiteten Hand in Hand – es war blutig und einträglich'},
+{k:'c',q:'Spielte es bald eine Rolle, ob ein Proskribierter für oder gegen Sulla war?',o:['Nein, es spielte bald keine Rolle mehr','Ja, nur Gegner wurden proskribiert','Ja, nur Anhänger wurden geschützt','Das wurde vor Gericht geprüft'],a:'Nein, es spielte bald keine Rolle mehr'},
+{k:'m',q:'Ordne zu: Wer tat was?',p:[['Sulla','ließ Listen mit Namen öffentlich aushängen'],['Ein Sullaner','ließ den Besitzer einer Villa auf die Liste setzen'],['Mörder und Käufer','arbeiteten Hand in Hand'],['Proskribierter','durfte straflos getötet werden']]}]},
+{n:'6 · Cicero & Sulla',i:'Ciceros Leben und die Zeit der Bürgerkriege: Marius gegen Sulla.',q:[
+{k:'t',q:'In welchem Jahr wurde Cicero geboren? (v. Chr.)',a:'106|106vchr'},
+{k:'t',q:'In welchem Jahr wurde Cicero ermordet? (v. Chr.)',a:'43|43vchr'},
+{k:'c',q:'Woher stammte Cicero?',o:['Aus Arpinum','Aus Ameria','Aus Rom','Aus Athen'],a:'Aus Arpinum'},
+{k:'t',q:'Cicero stammte aus dem Ritterstand und war damit ein … (lateinisch, zwei Wörter)',a:'homo novus'},
+{k:'c',q:'Warum setzte Cicero auf den Anwaltsberuf?',o:['Er hatte keine Neigung zum Militär','Er wollte Sulla stürzen','Er stammte aus dem Adel','Er war Philosoph'],a:'Er hatte keine Neigung zum Militär'},
+{k:'c',q:'Was bot der Fall Sextus Roscius dem jungen Cicero?',o:['Die Chance, sich als mutiger Verteidiger einen Namen zu machen','Ein hohes Amt','Reichtum durch Proskriptionen','Eine Reise nach Athen'],a:'Die Chance, sich als mutiger Verteidiger einen Namen zu machen'},
+{k:'t',q:'Wie nennt man Ciceros Ämterlaufbahn auf Latein?',a:'cursus honorum'},
+{k:'c',q:'Welches war das höchste Amt, das Cicero 63 v. Chr. erreichte?',o:['Das Konsulat','Das Volkstribunat','Die Diktatur','Das Quästorenamt'],a:'Das Konsulat'},
+{k:'c',q:'Wofür setzte Cicero als Politiker sein Redetalent ein?',o:['Die Republik bewahren und Bürgerkriege verhindern','Sulla unterstützen','Die Republik abschaffen','Das Heer vergrößern'],a:'Die Republik bewahren und Bürgerkriege verhindern'},
+{k:'c',q:'Wer war der Popular, der das Volkstribunat gestärkt hatte?',o:['C. Marius','L. Cornelius Sulla','Cicero','Erucius'],a:'C. Marius'},
+{k:'c',q:'Was wollte der Optimat Sulla?',o:['Die Vorherrschaft der nobiles wiederherstellen','Das Volkstribunat stärken','Rom verlassen','Die Gerichte abschaffen'],a:'Die Vorherrschaft der nobiles wiederherstellen'},
+{k:'t',q:'In welchem Jahr siegte Sulla? (v. Chr.)',a:'82|82vchr'},
+{k:'m',q:'Ordne den Ereignissen die Jahre zu!',p:[['106 v. Chr.','Ciceros Geburt'],['82 v. Chr.','Sullas Sieg'],['80 v. Chr.','Fall Sextus Roscius'],['63 v. Chr.','Ciceros Konsulat'],['43 v. Chr.','Ciceros Tod']]},
+{k:'m',q:'Ordne zu: Wer war Popular, wer Optimat?',p:[['Marius','Popular, stärkte das Volkstribunat'],['Sulla','Optimat, stellte die Macht der nobiles wieder her']]}]},
+{n:'7 · Mordfall & Prozess',i:'Der Mordfall Roscius und wie ein Mordprozess in Rom ablief.',q:[
+{k:'t',q:'Aus welchem Landstädtchen stammte der ermordete Sextus Roscius?',a:'Ameria'},
+{k:'c',q:'Weswegen wurde der Sohn angeklagt?',o:['Wegen Vatermordes','Wegen Diebstahls','Wegen Hochverrats','Wegen Bestechung'],a:'Wegen Vatermordes'},
+{k:'c',q:'Was war am Zeitpunkt des Prozesses besonders?',o:['Es war der erste große Prozess, nachdem Sulla die Proskriptionen beendet und die Gerichte wiederhergestellt hatte','Er fand vor Sullas Sieg statt','Er war Ciceros letzter Prozess','Er fand mitten in den Proskriptionen ohne Gericht statt'],a:'Es war der erste große Prozess, nachdem Sulla die Proskriptionen beendet und die Gerichte wiederhergestellt hatte'},
+{k:'c',q:'Was geschah nachträglich mit dem Namen des ermordeten Roscius?',o:['Er tauchte auf den Proskriptionslisten auf','Er wurde aus den Listen gestrichen','Er wurde zum Konsul gewählt','Er wurde freigesprochen'],a:'Er tauchte auf den Proskriptionslisten auf'},
+{k:'c',q:'Welchen Verdacht legt der Text nahe, warum Chrysogonus den Sohn anklagen ließ?',o:['Um den Erben des Vermögens gleich mit zu beseitigen','Um Cicero zu schaden','Um Sulla zu gefallen','Um die Gerichte zu stärken'],a:'Um den Erben des Vermögens gleich mit zu beseitigen'},
+{k:'c',q:'Wohin floh der junge Roscius?',o:['Nach Rom','Nach Ameria','Nach Athen','Nach Arpinum'],a:'Nach Rom'},
+{k:'c',q:'Wer überredete Cicero, die Verteidigung zu übernehmen?',o:['Einflussreiche Freunde des jungen Roscius','Sulla','Chrysogonus','Erucius'],a:'Einflussreiche Freunde des jungen Roscius'},
+{k:'c',q:'Was zeigt der Stich von Augustyn Mirys (18. Jh.)?',o:['Sullas Proskriptionen – eine Liste wird öffentlich ausgehängt','Ciceros Verteidigungsrede','Eine Gerichtsverhandlung','Sullas Sieg 82 v. Chr.'],a:'Sullas Proskriptionen – eine Liste wird öffentlich ausgehängt'},
+{k:'c',q:'Wie lief ein Mordprozess in Rom ab?',o:['Ankläger und Verteidiger handelten aus privater Initiative, es gab keinen Staatsanwalt','Die Polizei ermittelte','Ein Staatsanwalt klagte an','Ein Pflichtverteidiger wurde gestellt'],a:'Ankläger und Verteidiger handelten aus privater Initiative, es gab keinen Staatsanwalt'},
+{k:'c',q:'Wer musste Zeugen und Beweise beschaffen?',o:['Die beiden Parteien selbst','Die Polizei','Der Staat','Die Richter'],a:'Die beiden Parteien selbst'},
+{k:'c',q:'Welche Version gewann, wenn beide Parteien ihr Bestes gaben?',o:['Die wahrscheinlichere (veri simile)','Die kürzere','Die von Sulla gewünschte','Die ältere'],a:'Die wahrscheinlichere (veri simile)'},
+{k:'m',q:'Ordne den lateinischen Begriff zu!',p:[['accusator','Ankläger'],['patronus','Verteidiger'],['testes','Zeugen'],['iudices','Richter']]}]}
+];
+const simple=q=>q.k=='t'||q.k=='c',multi=q=>!simple(q),all=T.flatMap(t=>t.q);
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const MIXES=[
+{n:'🎲 Gemischt A',i:'15 zufällige Fragen aus allen Themen. Bei jedem Neustart gibt es andere Fragen.',q:()=>sh(all.filter(simple)).slice(0,15)},
+{n:'🎲 Gemischt B',i:'Zuordnen und Aufzählen aus allen Themen – bei jedem Neustart anders.',q:()=>sh(all.filter(multi)).slice(0,5)},
+{n:'🏁 Große Probe',i:'Wie eine echte Probe: aus jedem Thema 3 Fragen und 1 Zuordnungs- oder Aufzählungsaufgabe.',q:()=>T.flatMap(t=>[...sh(t.q.filter(simple)).slice(0,3),...sh(t.q.filter(multi)).slice(0,1)])},
+{n:'✅ Wahr/Falsch',i:'Stimmt die Aussage? 12 zufällige Aussagen – bei jedem Neustart andere.',q:()=>sh(TF).slice(0,12).map(s=>({k:'c',q:s[0],o:WB,a:s[1]?'Wahr':'Falsch'}))}];
+const RO='Sex. Roscius|Sextus Roscius|Roscius',CI='Cicero|M. Tullius Cicero|Marcus Tullius Cicero|Tullius Cicero',SU='Sulla|L. Cornelius Sulla|Lucius Cornelius Sulla|Cornelius Sulla';
+const NAMES={n:'✍️ Namen',i:'Hier tippst du die Namen selbst ein – vollständig oder in der üblichen Kurzform (z. B. „Cicero“).',q:()=>[
+{k:'n',q:'Wer ist wer im Fall Roscius?',p:[['Opfer (Vater)',RO],['Beschuldigter (Sohn)',RO],['Verteidiger',CI],['Berufsmäßiger Ankläger','Erucius'],['Günstling Sullas','Chrysogonus']]},
+{k:'l',q:'Nenne die beiden Mit-Ankläger (Nutznießer des Mordes)!',a:['T. Roscius Capito|Roscius Capito|Capito','T. Roscius Magnus|Roscius Magnus|Magnus']},
+{k:'n',q:'Wer ist gemeint?',p:[['Popular, Gegner Sullas','Marius|C. Marius|Gaius Marius'],['Optimat und späterer Diktator',SU],['Erfinder der Proskriptionen',SU],['Soll bei jedem Prozess „Cui bono?“ gefragt haben','L. Cassius|Cassius|Lucius Cassius'],['Nach dessen Ermordung wurde auch Cicero ermordet','Caesar|Julius Caesar|C. Julius Caesar|Gaius Julius Caesar']]},
+{k:'t',q:'Wie lautet Ciceros voller Name?',a:'Marcus Tullius Cicero|M. Tullius Cicero'},
+{k:'t',q:'Wer ersteigerte das Vermögen des Ermordeten spottbillig?',a:'Chrysogonus'},
+{k:'t',q:'Wer verteidigte den jungen Roscius?',a:CI},
+{k:'t',q:'Von wem stammt der Stich „Sullas Proskriptionen“ (18. Jh.)?',a:'Augustyn Mirys|Mirys'},
+{k:'t',q:'Wer war der berufsmäßige Ankläger im Prozess?',a:'Erucius'}]};
+const ALL=[...T,NAMES,...MIXES];
+const nz=s=>s.toLowerCase().replace(/[\s.\-\u00ad]/g,'');
+const alts=a=>a.split('|').map(nz);
+const $=id=>document.getElementById(id);
+let cur=0,chk=[];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function build(){
+  const t=ALL[cur];const qs=typeof t.q=='function'?t.q():t.q;
+  $('intro').textContent=t.i;$('res').innerHTML='';chk=[];let h='';
+  qs.forEach((q,i)=>{
+    let body='',max=1;
+    if(q.k=='t'){body=`<input type="text" id="a${i}" autocomplete="off" autocapitalize="off" spellcheck="false">`;}
+    else if(q.k=='c'){body=(q.o==WB?q.o:sh(q.o)).map(o=>`<label class="opt"><input type="radio" name="a${i}" value="${esc(o)}">${o}</label>`).join('');}
+    else if(q.k=='m'){max=q.p.length;const R=sh(q.p.map(p=>p[1]));body=q.p.map((p,j)=>`<div class="row"><span>${p[0]}</span><select id="a${i}_${j}"><option value="">–</option>${R.map(r=>`<option>${r}</option>`).join('')}</select></div>`).join('');}
+    else if(q.k=='n'){max=q.p.length;body=q.p.map((p,j)=>`<div class="row"><span>${p[0]}</span><input type="text" style="max-width:55%" id="a${i}_${j}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`).join('');}else if(q.k=='l'){max=q.a.length;body=q.a.map((_,j)=>`<div class="row"><input type="text" id="a${i}_${j}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`).join('');}
+    h+=`<div class="q" id="q${i}"><div class="qh"><span>${i+1}. ${q.q}</span><span class="pt">${max} P.</span></div>${body}<div class="fb" id="f${i}"></div></div>`;
+    chk.push(()=>{
+      let g=0,fb='';
+      if(q.k=='t'){const v=nz($('a'+i).value);if(v&&alts(q.a).includes(v))g=1;else fb=q.a.split('|')[0];}
+      else if(q.k=='c'){const r=document.querySelector(`input[name=a${i}]:checked`);if(r&&r.value==q.a)g=1;else fb=q.a;}
+      else if(q.k=='m'){q.p.forEach((p,j)=>{if($(`a${i}_${j}`).value==p[1])g++;});if(g<max)fb=q.p.map(p=>p[0]+' → '+p[1]).join(' · ');}
+      else if(q.k=='n'){q.p.forEach((p,j)=>{const v=nz($(`a${i}_${j}`).value);if(v&&alts(p[1]).includes(v))g++;});if(g<max)fb=q.p.map(p=>p[0]+' → '+p[1].split('|')[0]).join(' · ');}else{const ok=q.a.map(alts),used=new Set();q.a.forEach((_,j)=>{const v=nz($(`a${i}_${j}`).value);const k=ok.findIndex((o,x)=>!used.has(x)&&v&&o.includes(v));if(k>=0){used.add(k);g++;}});if(g<max)fb=q.a.map(x=>x.split('|')[0]).join(', ');}
+      return{g,max,fb};
+    });
+  });
+  $('qs').innerHTML=h;
+}
+function tabs(){
+  $('tabs').innerHTML=ALL.map((t,i)=>`<button class="${i==cur?'on':''}" data-i="${i}">${t.n}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;tabs();build();window.scrollTo(0,0);});
+}
+$('go').onclick=()=>{
+  let G=0,M=0;
+  chk.forEach((c,i)=>{const r=c();G+=r.g;M+=r.max;const q=$('q'+i);q.className='q '+(r.g==r.max?'ok':'no');
+    $('f'+i).innerHTML=r.g==r.max?'<span class="good">✔ Richtig!</span>':`<b>${r.g}/${r.max} P.</b> Richtig wäre: ${r.fb}`;});
+  const p=G/M*100,n=p>=92?1:p>=80?2:p>=65?3:p>=50?4:p>=30?5:6;
+  const nm=$('nm').value.trim();
+  $('res').innerHTML=`<div class="res"><div class="big">${G} von ${M} Punkten</div><div>${nm?nm+', d':'D'}ein Ergebnis entspricht ungefähr der Note <b>${n}</b> (${Math.round(p)} %).</div><div class="info">${n<=2?'Optime! 🎉':n<=3?'Gut! Schau dir die roten Fragen nochmal an.':'Lies die roten Fragen im Buch nach und probiere es nochmal.'}</div></div>`;
+  $('res').scrollIntoView({behavior:'smooth'});
+};
+$('re').onclick=()=>{build();window.scrollTo(0,0);};
+tabs();build();
+</script></body></html>
