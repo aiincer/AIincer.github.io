@@ -6,90 +6,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Latein-Vokabeltrainer</title>
 <style>
-  * { box-sizing: border-box; }
+* { box-sizing: border-box; }
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #eef1f7;
-    font-family: Arial, sans-serif;
-    color: #202638;
-  }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #eef1f7;
+  font-family: Arial, sans-serif;
+  color: #202638;
+}
 
-  .trainer {
-    width: min(90%, 520px);
-    padding: 30px;
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 8px 30px #00000015;
-    text-align: center;
-  }
+.trainer {
+  width: min(100%, 550px);
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px #00000015;
+  text-align: center;
+}
 
-  h1 { margin-top: 0; }
+h1 { margin-top: 0; }
 
-  .progress {
-    color: #737b8c;
-    margin-bottom: 20px;
-  }
+.progress {
+  color: #737b8c;
+  margin-bottom: 20px;
+}
 
-  .card {
-    min-height: 190px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-    margin-bottom: 20px;
-    border: 2px solid #dce2ee;
-    border-radius: 16px;
-    cursor: pointer;
-    background: #f8faff;
-    transition: background .2s;
-  }
+.card {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  margin-bottom: 20px;
+  border: 2px solid #dce2ee;
+  border-radius: 16px;
+  cursor: pointer;
+  background: #f8faff;
+}
 
-  .card:hover { background: #eef3ff; }
+.card:hover { background: #eef3ff; }
 
-  .word {
-    font-size: 2rem;
-    font-weight: bold;
-    margin-bottom: 15px;
-  }
+.word {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
 
-  .translation {
-    font-size: 1.3rem;
-    color: #3159a8;
-  }
+.translation {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #3159a8;
+  white-space: pre-line;
+}
 
-  .hint {
-    font-size: .9rem;
-    color: #858da0;
-    margin-top: 15px;
-  }
+.hint {
+  font-size: .9rem;
+  color: #858da0;
+  margin-top: 15px;
+}
 
-  button {
-    border: none;
-    border-radius: 10px;
-    padding: 12px 18px;
-    margin: 5px;
-    font-size: 1rem;
-    cursor: pointer;
-    background: #3159a8;
-    color: white;
-  }
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #3159a8;
+  color: white;
+}
 
-  button:hover { background: #244582; }
+button:hover { background: #244582; }
 
-  button.secondary {
-    background: #e8ecf4;
-    color: #26334c;
-  }
+button.secondary {
+  background: #e8ecf4;
+  color: #26334c;
+}
 
-  button.secondary:hover { background: #d8deeb; }
+button.secondary:hover { background: #d8deeb; }
 
-  .hidden { display: none; }
+.hidden { display: none; }
 </style>
 </head>
 <body>
@@ -98,10 +100,12 @@
   <h1>Latein-Vokabeltrainer</h1>
   <div class="progress" id="progress"></div>
 
-  <div class="card" id="card" onclick="flipCard()">
+  <div class="card" onclick="flipCard()">
     <div class="word" id="word"></div>
     <div class="translation hidden" id="translation"></div>
-    <div class="hint" id="hint">Klicken, um die Übersetzung zu sehen</div>
+    <div class="hint" id="hint">
+      Klicken, um die Übersetzung zu sehen
+    </div>
   </div>
 
   <div>
@@ -117,108 +121,157 @@
 
 <script>
 const vocabulary = [
-  ["abesse", "abwesend sein"],
-  ["accipere", "annehmen, empfangen"],
-  ["ad", "zu, nach, bei"],
-  ["adiuvare", "helfen, unterstützen"],
-  ["amicus", "Freund"],
-  ["animus", "Geist, Seele, Mut"],
-  ["audire", "hören"],
-  ["bonus", "gut"],
-  ["capere", "fangen, nehmen"],
-  ["civis", "Bürger"],
-  ["clamare", "rufen, schreien"],
-  ["consilium", "Rat, Plan, Beschluss"],
-  ["corpus", "Körper"],
-  ["credere", "glauben, vertrauen"],
-  ["cum", "mit, als"],
-  ["dare", "geben"],
-  ["de", "von, über, herab"],
-  ["debere", "müssen, schulden"],
-  ["deinde", "danach, dann"],
-  ["dicere", "sagen, sprechen"],
-  ["dies", "Tag"],
-  ["dominus", "Herr, Hausherr"],
-  ["ducere", "führen"],
-  ["ego", "ich"],
-  ["esse", "sein"],
-  ["et", "und"],
-  ["etiam", "auch, sogar"],
-  ["ex", "aus, von ... her"],
-  ["facere", "machen, tun"],
-  ["fortis", "tapfer, stark"],
-  ["frater", "Bruder"],
-  ["habere", "haben"],
-  ["hic", "dieser, hier"],
-  ["homo", "Mensch"],
-  ["iam", "schon, bereits"],
-  ["imperium", "Befehl, Herrschaft, Reich"],
-  ["in", "in, auf, nach"],
-  ["ire", "gehen"],
-  ["ita", "so"],
-  ["iter", "Weg, Reise"],
-  ["labor", "Arbeit, Mühe"],
-  ["legere", "lesen, sammeln"],
-  ["magnus", "groß"],
-  ["malus", "schlecht, böse"],
-  ["manus", "Hand"],
-  ["miles", "Soldat"],
-  ["mittere", "schicken"],
-  ["mons", "Berg"],
-  ["multus", "viel"],
-  ["nam", "denn"],
-  ["ne", "dass nicht, damit nicht"],
-  ["neque", "und nicht, auch nicht"],
-  ["nihil", "nichts"],
-  ["nomen", "Name"],
-  ["non", "nicht"],
-  ["nos", "wir, uns"],
-  ["nunc", "jetzt"],
-  ["omnis", "jeder, ganz"],
-  ["oppidum", "Stadt"],
-  ["parare", "vorbereiten, beschaffen"],
-  ["pater", "Vater"],
-  ["patria", "Vaterland"],
-  ["per", "durch, während"],
-  ["populus", "Volk"],
-  ["posse", "können"],
-  ["post", "nach, hinter"],
-  ["proelium", "Kampf, Schlacht"],
-  ["puella", "Mädchen"],
-  ["puer", "Junge"],
-  ["pulcher", "schön"],
-  ["quaerere", "suchen, fragen"],
-  ["qui", "wer, welcher"],
-  ["quod", "weil, dass"],
-  ["res", "Sache, Angelegenheit"],
-  ["rex", "König"],
-  ["Romanus", "Römer, römisch"],
-  ["saepe", "oft"],
-  ["salus", "Wohl, Rettung, Gruß"],
-  ["scire", "wissen"],
-  ["scribere", "schreiben"],
-  ["sed", "aber"],
-  ["semper", "immer"],
-  ["senator", "Senator"],
-  ["servus", "Sklave, Diener"],
-  ["sic", "so"],
-  ["sine", "ohne"],
-  ["solus", "allein"],
-  ["sum", "ich bin"],
-  ["super", "über, oberhalb"],
-  ["tamen", "dennoch, trotzdem"],
-  ["tempus", "Zeit"],
-  ["terra", "Land, Erde"],
-  ["timere", "fürchten"],
-  ["totus", "ganz"],
-  ["urbs", "Stadt"],
-  ["venire", "kommen"],
-  ["verbum", "Wort"],
-  ["videre", "sehen"],
-  ["vita", "Leben"],
-  ["vivere", "leben"],
-  ["vox", "Stimme"],
-  ["vulgus", "Volk, Menge"]
+["accēdere", "herankommen, herantreten, hinzukommen\nsich mit etwas befassen"],
+["accūsāre", "anklagen, beschuldigen"],
+["adīre", "herangehen (an), sich wenden (an), aufsuchen, bitten; etw. übernehmen"],
+["agere", "trans.: treiben, betreiben\nintrans.: handeln, verhandeln"],
+["aliēnus", "fremd"],
+["ante", "Präposition mit Akkusativ: vor"],
+["ante(ā)", "vorher, früher"],
+["antīquus", "alt, altehrwürdig, altertümlich"],
+["apud", "Präposition mit Akkusativ: bei"],
+["arbitrārī", "beobachten; meinen"],
+["arma", "das Gerät, die Waffen"],
+["atque", "und, und auch; und sogar\nim Vergleich: wie, als"],
+["audācia", "die Kühnheit, Verwegenheit; die Frechheit"],
+["audēre", "wagen; Lust haben"],
+["bonus", "gut, tüchtig"],
+["capere", "nehmen, fassen, ergreifen; erobern"],
+["cavere", "sich hüten, Vorsichtsmaßnahmen treffen"],
+["cautus", "vorsichtig"],
+["causa", "der Grund, die Ursache; die Angelegenheit; die Streitfrage, der (Gerichts-)Prozess"],
+["causā", "Präposition mit Genitiv: wegen"],
+["certus", "sicher, gewiss, bestimmt, zuverlässig"],
+["cētera", "im Übrigen, übrigens"],
+["cēterī", "die übrigen, anderen"],
+["cīvitās", "der Staat, die Gemeinde; das Bürgerrecht"],
+["cogitare", "denken, beabsichtigen"],
+["(cōg)nōscere", "kennenlernen, erkennen, erfahren\nPerfekt: kennen, wissen"],
+["commemorare", "erwähnen, erinnern"],
+["commūnis", "allgemein, öffentlich, gemeinsam"],
+["cōnferre", "zusammentragen, zusammenbringen; vergleichen"],
+["cōnsilium", "der Rat, die Beratung; der Plan; der Beschluss"],
+["corpus", "der Körper; der Leichnam"],
+["crēdere", "glauben; vertrauen, anvertrauen"],
+["crīmen", "das Vergehen, Verbrechen; der Vorwurf, die Beschuldigung"],
+["crūdēlis", "grausam, gefühllos"],
+["cum (Subjunktion)", "mit Indikativ: (damals) als, seitdem, (immer) wenn\nmit Konjunktiv: als, nachdem; da, weil; obwohl; während (dagegen)"],
+["cum (Präposition)", "mit Ablativ: (zusammen) mit"],
+["dēferre", "hinabtragen; hinbringen, überbringen, übertragen"],
+["deinde", "nachher, dann; von hier an"],
+["dēmōnstrāre", "hinweisen, zeigen, beweisen"],
+["dēnique", "endlich, zuletzt"],
+["dēspērāre", "die Hoffnung verlieren; mit Ablativ: verzweifeln über"],
+["deus", "der Gott, die Gottheit"],
+["dīcere", "sagen, sprechen; mit doppeltem Akkusativ: nennen, bezeichnen als"],
+["differre", "aufschieben, sich unterscheiden"],
+["dīligēns", "achtsam, sorgfältig, genau"],
+["domō", "von zu Hause (weg) (woher?)"],
+["domi", "zu Hause"],
+["domus", "das Haus"],
+["dōnāre", "schenken"],
+["ē/ex", "Präposition mit Ablativ: aus, aus ... heraus, von ... her"],
+["facile", "leicht"],
+["facilis", "leicht (zu tun), machbar"],
+["fāma", "das Gerücht; der (gute/schlechte) Ruf"],
+["familia", "die Familie; die Hausgemeinschaft"],
+["familiāris", "vertraut, freundschaftlich"],
+["fidēs", "das Vertrauen, der Glaube; die Treue, der Schutz"],
+["fierī", "gemacht werden (Passiv von facere); werden; geschehen"],
+["fīlia", "die Tochter"],
+["fīlius", "der Sohn"],
+["flūmen", "der Fluss, Strom"],
+["fortūna", "das Schicksal; das Glück"],
+["fugere", "mit Akkusativ: fliehen (vor), meiden"],
+["homō", "der Mensch"],
+["honestus", "ehrenhaft, anständig, angesehen"],
+["honor", "die Ehre; das Ehrenamt"],
+["hōra", "die Zeit; die Stunde"],
+["īgnōscere", "verzeihen"],
+["īgnōtus", "unbekannt"],
+["ille", "jener (jene, jenes), jener berühmte"],
+["impius", "gewissenlos, pflichtvergessen, gottlos"],
+["improbus", "schlecht, unredlich"],
+["incipere", "anfangen, beginnen"],
+["inimīcus", "feindlich; verfeindet; als Substantiv: der (persönliche) Feind"],
+["iniūria", "das Unrecht; die Beleidigung"],
+["īnsidiae", "der Hinterhalt, die Hinterlist, Falle, der Anschlag"],
+["intellegere", "(be)merken, erkennen; verstehen"],
+["intereā", "inzwischen, unterdessen"],
+["interrogāre", "fragen, befragen"],
+["invādere", "eindringen, angreifen; befallen"],
+["invenīre", "finden; erfinden, entdecken"],
+["ipse", "(er, sie, es) selbst, persönlich; zur Hervorhebung: gerade; steigernd: sogar"],
+["is", "dieser (diese, dieses), er (sie, es), der (die, das)"],
+["iste", "dieser (diese, dieses), dieser (diese, dieses) da"],
+["iūdex", "der Richter"],
+["iūdicāre", "urteilen, beurteilen; mit doppeltem Akkusativ: öffentlich erklären zu"],
+["iūdicium", "das Urteil, die Entscheidung, Meinung; das Gericht, der Prozess"],
+["iūstus", "gerecht"],
+["lēgātus", "der Gesandte, Legat; der Statthalter"],
+["legere", "lesen, sammeln; auswählen"],
+["lēx", "das Gesetz, Gebot; die Bedingung"],
+["māgnitūdō", "die Größe"],
+["māgnus", "groß; bedeutend, wichtig"],
+["māior", "größer"],
+["māiōrēs", "die Vorfahren"],
+["mālle", "lieber wollen"],
+["mīrus", "erstaunlich, seltsam"],
+["miser", "arm, elend, unglücklich, erbärmlich"],
+["morī", "sterben"],
+["mors", "der Tod"],
+["mōs", "die Sitte, Gewohnheit, der Brauch; Plural: der Charakter"],
+["neque", "und nicht, auch nicht, nicht einmal"],
+["nihil", "nichts"],
+["nōlle", "nicht wollen"],
+["nōmen", "der Name"],
+["nox", "die Nacht"],
+["nūllus", "kein, keiner (keine, keines)"],
+["nūntiāre", "melden, verkünden"],
+["nūntius", "der Bote; die Nachricht"],
+["obicere", "entgegenwerfen, entgegnen; vorwerfen, darbieten"],
+["obtinēre", "festhalten; in Besitz haben; behaupten"],
+["occīdere", "erschlagen, niederhauen, töten"],
+["officium", "die Pflicht, das Pflichtgefühl, der Dienst"],
+["ōrāre", "beten (zu), bitten; reden"],
+["paucī", "wenige"],
+["pecūnia", "das Geld, Vermögen"],
+["poena", "die Strafe"],
+["post", "Präposition mit Akkusativ: nach; hinter"],
+["potestās", "die Macht, Gewalt, Amtsgewalt; die Möglichkeit, Gelegenheit"],
+["potius", "eher, lieber"],
+["praedium", "das Grundstück, das Landgut"],
+["praeesse", "mit Dativ: an der Spitze stehen, vorstehen, befehligen"],
+["praestāre", "mit Dativ und Ablativ: jemanden übertreffen (an); gewähren, leisten, an den Tag legen"],
+["proficīscī", "aufbrechen; reisen"],
+["prohibēre", "mit Ablativ: fernhalten (von), abhalten (von), hindern (an)"],
+["prudentia", "Kenntnis, Klugheit"],
+["quantum", "wie groß, wie viel"],
+["quantus", "wie groß, wie viel; relativ: (so groß) wie, (so viel) wie"],
+["quīdam", "ein (gewisser); Plural: einige"],
+["quīdam (Neutrum)", "ein (gewisses); Plural: einige"],
+["relinquere", "verlassen, zurücklassen, unbeachtet lassen, vernachlässigen"],
+["reus", "der Angeklagte"],
+["sapere", "schmecken, Geschmack haben, Verstand haben"],
+["sapiēns", "weise, verständig, klug; als Substantiv: der Weise"],
+["sapientia", "die Weisheit, Einsicht, der Verstand"],
+["scelus", "das Verbrechen, der Frevel; der Schurke"],
+["sententia", "der Sinn, (Sinn-)Spruch; die Meinung; der Beschlussantrag (im Senat)"],
+["sentīre", "fühlen, empfinden, wahrnehmen; meinen"],
+["splendidus", "glänzend, prächtig"],
+["statim", "sofort, auf der Stelle"],
+["supplicium", "das Bitten; die Bestrafung, (Todes-)Strafe"],
+["tamen", "doch, dennoch, jedoch"],
+["tollere", "hochheben, aufheben, in die Höhe richten; beseitigen, wegnehmen"],
+["ūtī", "mit Ablativ: gebrauchen, benutzen, Umgang haben"],
+["vacuus", "leer, frei, ohne etwas"],
+["vel", "oder"],
+["velle", "wollen"],
+["versārī", "sich aufhalten, sich befinden; sich beschäftigen"],
+["vir", "der Mann"],
+["virtūs", "die Tugend; die Tapferkeit; die Tüchtigkeit, Vortrefflichkeit"],
+["vīvere", "leben"],
+["vīvus", "lebend"]
 ];
 
 let index = 0;
@@ -241,7 +294,7 @@ function flipCard() {
     revealed = true;
     document.getElementById("translation").classList.remove("hidden");
     document.getElementById("hint").textContent =
-      "Klicken, um zur nächsten Vokabel zu gelangen";
+      "Noch einmal klicken für die nächste Vokabel";
   } else {
     nextWord();
   }
