@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latein-Vokabeltrainer</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eef1f7;
+    font-family: Arial, sans-serif;
+    color: #202638;
+  }
+
+  .trainer {
+    width: min(90%, 520px);
+    padding: 30px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px #00000015;
+    text-align: center;
+  }
+
+  h1 { margin-top: 0; }
+
+  .progress {
+    color: #737b8c;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 2px solid #dce2ee;
+    border-radius: 16px;
+    cursor: pointer;
+    background: #f8faff;
+    transition: background .2s;
+  }
+
+  .card:hover { background: #eef3ff; }
+
+  .word {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+
+  .translation {
+    font-size: 1.3rem;
+    color: #3159a8;
+  }
+
+  .hint {
+    font-size: .9rem;
+    color: #858da0;
+    margin-top: 15px;
+  }
+
+  button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    background: #3159a8;
+    color: white;
+  }
+
+  button:hover { background: #244582; }
+
+  button.secondary {
+    background: #e8ecf4;
+    color: #26334c;
+  }
+
+  button.secondary:hover { background: #d8deeb; }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="trainer">
+  <h1>Latein-Vokabeltrainer</h1>
+  <div class="progress" id="progress"></div>
+
+  <div class="card" id="card" onclick="flipCard()">
+    <div class="word" id="word"></div>
+    <div class="translation hidden" id="translation"></div>
+    <div class="hint" id="hint">Klicken, um die Übersetzung zu sehen</div>
+  </div>
+
+  <div>
+    <button class="secondary" onclick="previousWord()">Zurück</button>
+    <button onclick="nextWord()">Weiter</button>
+  </div>
+
+  <div>
+    <button class="secondary" onclick="shuffleWords()">Mischen</button>
+    <button class="secondary" onclick="restart()">Neustart</button>
+  </div>
+</div>
+
+<script>
+const vocabulary = [
+  ["abesse", "abwesend sein"],
+  ["accipere", "annehmen, empfangen"],
+  ["ad", "zu, nach, bei"],
+  ["adiuvare", "helfen, unterstützen"],
+  ["amicus", "Freund"],
+  ["animus", "Geist, Seele, Mut"],
+  ["audire", "hören"],
+  ["bonus", "gut"],
+  ["capere", "fangen, nehmen"],
+  ["civis", "Bürger"],
+  ["clamare", "rufen, schreien"],
+  ["consilium", "Rat, Plan, Beschluss"],
+  ["corpus", "Körper"],
+  ["credere", "glauben, vertrauen"],
+  ["cum", "mit, als"],
+  ["dare", "geben"],
+  ["de", "von, über, herab"],
+  ["debere", "müssen, schulden"],
+  ["deinde", "danach, dann"],
+  ["dicere", "sagen, sprechen"],
+  ["dies", "Tag"],
+  ["dominus", "Herr, Hausherr"],
+  ["ducere", "führen"],
+  ["ego", "ich"],
+  ["esse", "sein"],
+  ["et", "und"],
+  ["etiam", "auch, sogar"],
+  ["ex", "aus, von ... her"],
+  ["facere", "machen, tun"],
+  ["fortis", "tapfer, stark"],
+  ["frater", "Bruder"],
+  ["habere", "haben"],
+  ["hic", "dieser, hier"],
+  ["homo", "Mensch"],
+  ["iam", "schon, bereits"],
+  ["imperium", "Befehl, Herrschaft, Reich"],
+  ["in", "in, auf, nach"],
+  ["ire", "gehen"],
+  ["ita", "so"],
+  ["iter", "Weg, Reise"],
+  ["labor", "Arbeit, Mühe"],
+  ["legere", "lesen, sammeln"],
+  ["magnus", "groß"],
+  ["malus", "schlecht, böse"],
+  ["manus", "Hand"],
+  ["miles", "Soldat"],
+  ["mittere", "schicken"],
+  ["mons", "Berg"],
+  ["multus", "viel"],
+  ["nam", "denn"],
+  ["ne", "dass nicht, damit nicht"],
+  ["neque", "und nicht, auch nicht"],
+  ["nihil", "nichts"],
+  ["nomen", "Name"],
+  ["non", "nicht"],
+  ["nos", "wir, uns"],
+  ["nunc", "jetzt"],
+  ["omnis", "jeder, ganz"],
+  ["oppidum", "Stadt"],
+  ["parare", "vorbereiten, beschaffen"],
+  ["pater", "Vater"],
+  ["patria", "Vaterland"],
+  ["per", "durch, während"],
+  ["populus", "Volk"],
+  ["posse", "können"],
+  ["post", "nach, hinter"],
+  ["proelium", "Kampf, Schlacht"],
+  ["puella", "Mädchen"],
+  ["puer", "Junge"],
+  ["pulcher", "schön"],
+  ["quaerere", "suchen, fragen"],
+  ["qui", "wer, welcher"],
+  ["quod", "weil, dass"],
+  ["res", "Sache, Angelegenheit"],
+  ["rex", "König"],
+  ["Romanus", "Römer, römisch"],
+  ["saepe", "oft"],
+  ["salus", "Wohl, Rettung, Gruß"],
+  ["scire", "wissen"],
+  ["scribere", "schreiben"],
+  ["sed", "aber"],
+  ["semper", "immer"],
+  ["senator", "Senator"],
+  ["servus", "Sklave, Diener"],
+  ["sic", "so"],
+  ["sine", "ohne"],
+  ["solus", "allein"],
+  ["sum", "ich bin"],
+  ["super", "über, oberhalb"],
+  ["tamen", "dennoch, trotzdem"],
+  ["tempus", "Zeit"],
+  ["terra", "Land, Erde"],
+  ["timere", "fürchten"],
+  ["totus", "ganz"],
+  ["urbs", "Stadt"],
+  ["venire", "kommen"],
+  ["verbum", "Wort"],
+  ["videre", "sehen"],
+  ["vita", "Leben"],
+  ["vivere", "leben"],
+  ["vox", "Stimme"],
+  ["vulgus", "Volk, Menge"]
+];
+
+let index = 0;
+let revealed = false;
+
+function showCard() {
+  document.getElementById("word").textContent = vocabulary[index][0];
+  document.getElementById("translation").textContent = vocabulary[index][1];
+  document.getElementById("progress").textContent =
+    `Vokabel ${index + 1} von ${vocabulary.length}`;
+
+  revealed = false;
+  document.getElementById("translation").classList.add("hidden");
+  document.getElementById("hint").textContent =
+    "Klicken, um die Übersetzung zu sehen";
+}
+
+function flipCard() {
+  if (!revealed) {
+    revealed = true;
+    document.getElementById("translation").classList.remove("hidden");
+    document.getElementById("hint").textContent =
+      "Klicken, um zur nächsten Vokabel zu gelangen";
+  } else {
+    nextWord();
+  }
+}
+
+function nextWord() {
+  index = (index + 1) % vocabulary.length;
+  showCard();
+}
+
+function previousWord() {
+  index = (index - 1 + vocabulary.length) % vocabulary.length;
+  showCard();
+}
+
+function shuffleWords() {
+  for (let i = vocabulary.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [vocabulary[i], vocabulary[j]] = [vocabulary[j], vocabulary[i]];
+  }
+  index = 0;
+  showCard();
+}
+
+function restart() {
+  index = 0;
+  showCard();
+}
+
+showCard();
+</script>
+
+</body>
+</html>
